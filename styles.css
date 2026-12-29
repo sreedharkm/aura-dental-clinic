@@ -77,3 +77,41 @@ footer{display:flex;justify-content:space-between;gap:15px;padding:20px clamp(24
   .clinic-photo figcaption strong{font-size:14px}
   .clinic-photo figcaption small{font-size:8px}
 }
+
+
+/* Aura dental team — alternating editorial profile layout */
+.team-section{background:#fff}
+.team-heading{max-width:650px;margin:0 auto 52px;text-align:center}
+.team-heading h2{font-family:var(--serif);font-size:clamp(36px,4.5vw,54px);font-weight:500;letter-spacing:-.035em;line-height:1.12;margin:14px 0}
+.team-heading h2 em{color:var(--gold);font-weight:500}
+.team-heading>p{font-size:13px;color:var(--muted);margin:12px auto 0;max-width:490px}
+.doctor-profile{display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);gap:clamp(28px,5vw,68px);align-items:start;padding:38px 0 58px;border-top:1px solid var(--line)}
+.doctor-profile+.doctor-profile{padding-top:58px}
+.doctor-profile-reverse .doctor-portrait{order:2}
+.doctor-profile-reverse .doctor-information{order:1}
+.doctor-portrait{position:sticky;top:155px;max-width:420px;margin:0 auto;width:100%;background:#f3eee5;border:1px solid #e5d7bd;padding:9px;box-shadow:0 16px 38px #5e4a2510}
+.doctor-portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 28%}
+.doctor-information{min-width:0}
+.doctor-eyebrow{font-size:9px;letter-spacing:.16em;font-weight:700;color:#9b773b;margin:2px 0 10px}
+.doctor-information h3{font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.3vw,42px);letter-spacing:-.03em;line-height:1.15;margin:0 0 7px;color:var(--ink)}
+.doctor-credentials{font-size:12px;font-weight:600;color:#8c692f;margin:0 0 18px}
+.doctor-experience{display:flex;align-items:center;gap:13px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:0 0 20px}
+.doctor-experience strong{font-family:var(--serif);font-size:27px;font-weight:500;color:var(--gold);line-height:1}
+.doctor-experience span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.doctor-information>p{font-size:12px;line-height:1.85;color:#6f695f;margin:0 0 13px}
+.doctor-subsection{margin-top:23px}
+.doctor-subsection h4{font-family:var(--serif);font-size:19px;font-weight:500;margin:0 0 12px;color:var(--ink)}
+.expertise-list{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.expertise-list li{font-size:10px;line-height:1.45;color:#6b5940;background:#f8f4ec;border:1px solid #eadfc9;padding:7px 10px}
+.publications ul{margin:0;padding-left:17px;color:#6f695f}
+.publications li{font-size:11px;line-height:1.7;padding:3px 0}
+.doctor-philosophy{margin-top:24px!important;padding:15px 18px;border-left:2px solid var(--gold2);background:#fbf8f1;color:#786345!important;font-family:var(--serif);font-size:15px!important;font-style:italic;line-height:1.6!important}
+@media(max-width:760px){
+  .team-heading{margin-bottom:30px}
+  .doctor-profile,.doctor-profile-reverse{grid-template-columns:1fr;gap:25px;padding:28px 0 42px}
+  .doctor-profile+.doctor-profile{padding-top:42px}
+  .doctor-profile-reverse .doctor-portrait,.doctor-profile-reverse .doctor-information{order:initial}
+  .doctor-portrait{position:static;max-width:360px}
+  .doctor-portrait img{aspect-ratio:4/5;object-position:center 27%}
+  .doctor-information h3{font-size:34px}
+}
