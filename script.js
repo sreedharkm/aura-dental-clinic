@@ -2,9 +2,9 @@ const cfg = window.AURA_CONFIG || {};
 const phoneDisplay = document.getElementById("phone-display");
 const addressDisplay = document.getElementById("address-display");
 const hoursDisplay = document.getElementById("hours-display");
-if (cfg.displayPhone) phoneDisplay.textContent = cfg.displayPhone;
-if (cfg.address) addressDisplay.textContent = cfg.address;
-if (cfg.hours) hoursDisplay.textContent = cfg.hours;
+if (cfg.displayPhone && phoneDisplay) phoneDisplay.textContent = cfg.displayPhone;
+if (cfg.address && addressDisplay) addressDisplay.textContent = cfg.address;
+if (cfg.hours && hoursDisplay) hoursDisplay.textContent = cfg.hours;
 const wa = document.getElementById("whatsapp-link");
 if (cfg.whatsappNumber && /^\d{8,15}$/.test(cfg.whatsappNumber)) {
   wa.href = "https://wa.me/" + cfg.whatsappNumber + "?text=" + encodeURIComponent("Hello Aura Aesthetic Dental Clinic, I would like to enquire about an appointment.");
