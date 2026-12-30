@@ -115,3 +115,17 @@ footer{display:flex;justify-content:space-between;gap:15px;padding:20px clamp(24
   .doctor-portrait img{aspect-ratio:4/5;object-position:center 27%}
   .doctor-information h3{font-size:34px}
 }
+
+
+/* Five-doctor team refinements */
+.team-section .doctor-profile{margin-top:0}
+.team-section .doctor-information{overflow-wrap:anywhere}
+.team-section .doctor-portrait img{object-fit:cover;object-position:center 25%}
+.team-section .doctor-profile:nth-of-type(3) .doctor-portrait img{object-position:center 18%}
+.team-section .doctor-profile:nth-of-type(4) .doctor-portrait img{object-position:center 24%}
+.team-section .doctor-profile:nth-of-type(5) .doctor-portrait img{object-position:center 18%}
+@media(max-width:760px){
+  .team-section .doctor-profile{margin-bottom:8px}
+  .team-section .doctor-information>p{font-size:13px;line-height:1.8}
+  .team-section .expertise-list li{font-size:10px}
+}
