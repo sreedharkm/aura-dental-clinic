@@ -51,3 +51,48 @@ if (testimonialTrack) {
   testimonialTrack.addEventListener("scroll", updateTestimonialDots, { passive: true });
   window.addEventListener("resize", updateTestimonialDots);
 }
+
+
+// Click-to-enlarge clinic gallery images with accessible close behaviour.
+const zoomableClinicPhotos = Array.from(document.querySelectorAll('.clinic-photo-zoom img'));
+if (zoomableClinicPhotos.length) {
+  const lightbox = document.createElement('div');
+  lightbox.className = 'aura-lightbox';
+  lightbox.setAttribute('role', 'dialog');
+  lightbox.setAttribute('aria-modal', 'true');
+  lightbox.setAttribute('aria-label', 'Enlarged clinic photograph');
+  lightbox.innerHTML = '<button class="aura-lightbox-close" type="button" aria-label="Close enlarged photograph">&times;</button><img class="aura-lightbox-image" alt=""><div class="aura-lightbox-caption"></div>';
+  document.body.appendChild(lightbox);
+  const enlargedImage = lightbox.querySelector('.aura-lightbox-image');
+  const enlargedCaption = lightbox.querySelector('.aura-lightbox-caption');
+  const closeLightboxButton = lightbox.querySelector('.aura-lightbox-close');
+  let lastFocusedPhoto = null;
+  const openLightbox = (photo) => {
+    lastFocusedPhoto = photo;
+    enlargedImage.src = photo.currentSrc || photo.src;
+    enlargedImage.alt = photo.alt || 'Aura Aesthetic Dental Clinic';
+    const caption = photo.closest('figure')?.querySelector('figcaption strong');
+    enlargedCaption.textContent = caption?.textContent || photo.alt || '';
+    lightbox.classList.add('is-open');
+    document.body.classList.add('lightbox-open');
+    closeLightboxButton.focus();
+  };
+  const closeLightbox = () => {
+    lightbox.classList.remove('is-open');
+    document.body.classList.remove('lightbox-open');
+    enlargedImage.removeAttribute('src');
+    lastFocusedPhoto?.closest('figure')?.focus();
+  };
+  zoomableClinicPhotos.forEach(photo => {
+    const figure = photo.closest('figure');
+    figure.addEventListener('click', () => openLightbox(photo));
+    figure.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox(photo); }
+    });
+  });
+  closeLightboxButton.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', event => {
+    if (lightbox.classList.contains('is-open') && event.key === 'Escape') closeLightbox();
+  });
+}

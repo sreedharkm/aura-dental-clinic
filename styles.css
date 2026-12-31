@@ -201,3 +201,16 @@ footer{display:flex;justify-content:space-between;gap:15px;padding:20px clamp(24
   .clinic-gallery .clinic-photo{aspect-ratio:1.72/1}
   .gallery-heading{margin-bottom:20px}
 }
+
+
+/* Accessible full-screen clinic photo lightbox */
+.clinic-photo-zoom{cursor:zoom-in}
+.clinic-photo-zoom:focus-visible{outline:3px solid #b78a3b;outline-offset:4px}
+.aura-lightbox{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:28px;background:rgba(24,20,15,.92);backdrop-filter:blur(5px)}
+.aura-lightbox.is-open{display:flex}
+.aura-lightbox-image{display:block;max-width:min(92vw,1200px);max-height:86vh;width:auto;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 22px 70px rgba(0,0,0,.35)}
+.aura-lightbox-close{position:absolute;top:18px;right:22px;width:46px;height:46px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.aura-lightbox-close:hover{background:#b78a3b;border-color:#b78a3b}
+.aura-lightbox-caption{position:absolute;left:20px;right:20px;bottom:18px;text-align:center;color:#fff;font-size:13px;letter-spacing:.04em}
+body.lightbox-open{overflow:hidden}
+@media(max-width:680px){.aura-lightbox{padding:16px}.aura-lightbox-image{max-width:96vw;max-height:82vh}.aura-lightbox-close{top:12px;right:12px;width:42px;height:42px}}
