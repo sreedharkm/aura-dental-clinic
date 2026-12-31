@@ -23,3 +23,31 @@ toggle.addEventListener("click", () => {
   toggle.setAttribute("aria-expanded", String(open));
 });
 nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
+
+
+// Accessible horizontal testimonial carousel controls.
+const testimonialTrack = document.getElementById("testimonial-track");
+if (testimonialTrack) {
+  const testimonialCards = Array.from(testimonialTrack.querySelectorAll(".testimonial-card"));
+  const testimonialDots = Array.from(document.querySelectorAll(".testimonial-dot"));
+  const testimonialPrev = document.querySelector(".testimonial-prev");
+  const testimonialNext = document.querySelector(".testimonial-next");
+  const scrollToTestimonial = (index) => {
+    const card = testimonialCards[Math.max(0, Math.min(index, testimonialCards.length - 1))];
+    if (card) testimonialTrack.scrollTo({ left: card.offsetLeft, behavior: "smooth" });
+  };
+  testimonialPrev?.addEventListener("click", () => testimonialTrack.scrollBy({ left: -testimonialTrack.clientWidth, behavior: "smooth" }));
+  testimonialNext?.addEventListener("click", () => testimonialTrack.scrollBy({ left: testimonialTrack.clientWidth, behavior: "smooth" }));
+  testimonialDots.forEach((dot, index) => dot.addEventListener("click", () => scrollToTestimonial(index)));
+  const updateTestimonialDots = () => {
+    let active = 0;
+    let nearest = Infinity;
+    testimonialCards.forEach((card, index) => {
+      const distance = Math.abs(card.offsetLeft - testimonialTrack.scrollLeft);
+      if (distance < nearest) { nearest = distance; active = index; }
+    });
+    testimonialDots.forEach((dot, index) => dot.classList.toggle("active", index === active));
+  };
+  testimonialTrack.addEventListener("scroll", updateTestimonialDots, { passive: true });
+  window.addEventListener("resize", updateTestimonialDots);
+}
